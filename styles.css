@@ -168,6 +168,12 @@ button{
   background-color: white;
 }
 
+
+.table-add-client{
+  background-color: #3A4E8C;
+}
+
+
 @media (max-width: 600px) {
   .table-data{
    display: none;
