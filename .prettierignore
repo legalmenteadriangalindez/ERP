@@ -1,0 +1,7 @@
+node_modules/
+**/dist/
+**/coverage/
+database/prisma/generated/
+pnpm-lock.yaml
+.env
+.git/

@@ -1,0 +1,7 @@
+packages:
+  - 'apps/*'
+  - 'database'
+  - 'packages/platform/*'
+  - 'packages/business/*'
+  - 'packages/shared/*'
+  - 'extensions/*'
