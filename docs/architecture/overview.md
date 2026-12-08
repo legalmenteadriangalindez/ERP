@@ -4,7 +4,8 @@ El proyecto empieza como un monolito modular dentro de un monorepo pnpm. API y W
 
     apps/api       HTTP, validación de entrada y composición de módulos
     apps/worker    contexto de aplicación para trabajo asíncrono futuro
-    database       esquema, migraciones y configuración de Prisma
+    database       esquemas Prisma independientes de Control Plane y Tenant,
+                   migraciones, clientes generados y adaptadores de conexión
     packages/      librerías internas cuando exista código y un contrato útil
     extensions/    extensiones futuras, aún sin paquetes ejecutables
     infrastructure/ herramientas locales y operativas
@@ -18,7 +19,7 @@ La API y el Worker usan TypeScript ESM con resolución NodeNext. Cada aplicació
 - API NestJS con endpoint Health de liveness, documentación Swagger opcional, configuración validada y cierre ordenado.
 - Worker NestJS con createApplicationContext(), configuración validada y hooks de apagado.
 - PostgreSQL local como servicio Docker Compose con volumen persistente y healthcheck.
-- Prisma ORM 7 preparado con salida de cliente generada personalizada, una fábrica de cliente y driver adapter de PostgreSQL.
+- Prisma ORM 7 preparado con dos esquemas vacíos e independientes, dos clientes generados y driver adapter de PostgreSQL.
 - Vitest para pruebas ESM y Supertest para la prueba HTTP.
 
-Esta base no diseña todavía multi-tenancy, identidad, autorización, licencias, modelos comerciales ni reglas contables. Esas decisiones pertenecen al diseño de dominio y deben realizarse antes de implementar datos de clientes.
+El diseño prevé un Control Plane central y un Tenant Data Plane que reutiliza el mismo esquema en base compartida, base por tenant o clúster dedicado. No implementa todavía el resolver de tenant, registro, identidad, autorización, RLS, licencias ni modelos comerciales. Las responsabilidades y límites están descritos en [persistencia multitenant](../database/multitenant-storage.md).

@@ -12,8 +12,8 @@ apps/worker arranca con NestFactory.createApplicationContext() y no expone HTTP.
 
 ## Base de datos
 
-database administra Prisma CLI, configuración, esquema y migraciones. El esquema inicial solo declara PostgreSQL y un destino de generación; deliberadamente no define entidades. El paquete exporta una fábrica Prisma con el adapter de PostgreSQL, pero las aplicaciones no la instancian ni abren conexiones durante el bootstrap actual.
+database administra Prisma CLI, las configuraciones, dos esquemas y dos carpetas de migraciones. Control Plane y Tenant se compilan por separado y no definen entidades todavía. Las fábricas de cada cliente usan el adapter de PostgreSQL; las aplicaciones aún no las instancian ni abren conexiones durante el bootstrap. Tenant mantiene un único esquema para sus tres modalidades de almacenamiento. Consulta [el diseño de persistencia multitenant](../database/multitenant-storage.md).
 
 ## Dependencias internas
 
-Las aplicaciones son paquetes pnpm (@erp/api, @erp/worker) y la configuración de Prisma es @erp/database. Los directorios de módulos existentes solo entrarán al grafo de dependencias cuando contengan un paquete publicado dentro del workspace. Declara esas dependencias como workspace:* y compílalas en orden desde la raíz.
+Las aplicaciones son paquetes pnpm (@erp/api, @erp/worker), la configuración de Prisma es @erp/database y ambos dependen de @erp/configuration. Los directorios de módulos existentes solo entrarán al grafo de dependencias cuando contengan un paquete publicado dentro del workspace. Declara esas dependencias como workspace:* y compílalas en orden desde la raíz.

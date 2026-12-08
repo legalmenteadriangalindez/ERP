@@ -1,8 +1,8 @@
 # ERP SaaS Platform
 
-Base técnica para desarrollar un ERP SaaS como monolito modular. El repositorio contiene dos aplicaciones NestJS (API y Worker), configuración compartida de TypeScript, una capa de persistencia preparada con Prisma y PostgreSQL local con Docker Compose.
+Base técnica para desarrollar un ERP SaaS como monolito modular. El repositorio contiene dos aplicaciones NestJS (API y Worker), configuración compartida de TypeScript, persistencia Prisma con dos planos lógicos y PostgreSQL local con Docker Compose.
 
-La base no incluye funcionalidades comerciales, autenticación, autorización, multi-tenancy, colas ni modelos de negocio. Los directorios de módulos existentes son límites de organización; se convertirán en paquetes importables al añadirles un package.json y código real.
+La base no incluye funcionalidades comerciales, autenticación, autorización, resolución de tenants, colas ni modelos de negocio. Los esquemas Control Plane y Tenant están vacíos. La modalidad de almacenamiento híbrido está documentada, pero no implementada en runtime. Los directorios de módulos existentes son límites de organización; se convertirán en paquetes importables al añadirles un package.json y código real.
 
 ## Requisitos
 
@@ -20,6 +20,7 @@ No se utiliza Corepack. Comprueba que PowerShell encuentra la versión de Node r
 ## Inicio rápido
 
     Copy-Item .env.example .env
+    # Edita .env y define una contraseña local y las tres URLs PostgreSQL.
     pnpm install
     pnpm db:up
     pnpm db:status
@@ -54,10 +55,17 @@ El Worker solo prepara el contexto de NestJS. Como aún no hay colas ni consumid
 | pnpm db:down                    | Detiene PostgreSQL y conserva el volumen                 |
 | pnpm db:logs                    | Sigue los logs de PostgreSQL                             |
 | pnpm db:status                  | Muestra estado y healthcheck del contenedor              |
-| pnpm db:validate                | Valida el esquema actual de Prisma                       |
-| pnpm db:generate                | Genera Prisma Client                                     |
+| pnpm db:validate                | Valida ambos esquemas Prisma                              |
+| pnpm db:format                  | Formatea ambos esquemas Prisma                            |
+| pnpm db:generate                | Genera ambos clientes Prisma                              |
+| pnpm db:control-plane:validate  | Valida el esquema de Control Plane                       |
+| pnpm db:control-plane:generate  | Genera el cliente de Control Plane                       |
+| pnpm db:control-plane:migrate:dev / :deploy | Migraciones de Control Plane                 |
+| pnpm db:tenant:validate         | Valida el esquema Tenant                                 |
+| pnpm db:tenant:generate         | Genera el cliente Tenant                                  |
+| pnpm db:tenant:migrate:dev / :deploy | Migraciones Tenant                               |
 
-pnpm db:migrate:dev y pnpm db:migrate:deploy quedan disponibles para cuando se diseñen modelos y migraciones. No hay modelos de negocio en esta fase.
+No hay modelos de negocio ni migraciones en esta fase. Revisa el SQL y la URL destino antes de usar cualquier comando `migrate`.
 
 ## Documentación
 
@@ -65,3 +73,4 @@ pnpm db:migrate:dev y pnpm db:migrate:deploy quedan disponibles para cuando se d
 - Vista general de arquitectura: docs/architecture/overview.md
 - Aplicaciones API y Worker: docs/architecture/applications.md
 - Guía de límites de módulos: docs/architecture/module-guidelines.md
+- Persistencia multitenant híbrida: docs/database/multitenant-storage.md

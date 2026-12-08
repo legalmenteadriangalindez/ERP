@@ -1,9 +1,5 @@
-import { PrismaPg } from '@prisma/adapter-pg';
-import { PrismaClient } from '../prisma/generated/client/client.js';
-
-export { PrismaClient };
-
-export function createPrismaClient(connectionString: string): PrismaClient {
-  const adapter = new PrismaPg({ connectionString });
-  return new PrismaClient({ adapter });
-}
+export {
+  ControlPlanePrismaClient,
+  createControlPlanePrismaClient,
+} from './clients/control-plane/client.js';
+export { TenantPrismaClient, createTenantPrismaClient } from './clients/tenant/client.js';

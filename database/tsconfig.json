@@ -6,6 +6,10 @@
     "noEmit": true,
     "allowImportingTsExtensions": true
   },
-  "include": ["src/**/*.ts", "prisma/generated/**/*.ts"],
+  "include": [
+    "src/**/*.ts",
+    "control-plane/prisma/generated/**/*.ts",
+    "tenant/prisma/generated/**/*.ts"
+  ],
   "exclude": ["node_modules", "dist", "coverage"]
 }

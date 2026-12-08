@@ -12,12 +12,20 @@
   "scripts": {
     "build": "pnpm run prisma:generate && tsc -p tsconfig.build.json",
     "typecheck": "tsc --noEmit -p tsconfig.json",
-    "prisma:generate": "prisma generate --config prisma7.config.ts",
-    "prisma:validate": "prisma validate --config prisma7.config.ts",
-    "prisma:format": "prisma format --config prisma7.config.ts",
-    "prisma:migrate:dev": "prisma migrate dev --config prisma7.config.ts",
-    "prisma:migrate:deploy": "prisma migrate deploy --config prisma7.config.ts",
-    "clean": "node -e \"import('node:fs/promises').then(({ rm }) => rm('prisma/generated', { recursive: true, force: true }))\""
+    "prisma:control-plane:generate": "prisma generate --config control-plane/prisma7.config.ts",
+    "prisma:control-plane:validate": "prisma validate --config control-plane/prisma7.config.ts",
+    "prisma:control-plane:format": "prisma format --config control-plane/prisma7.config.ts",
+    "prisma:control-plane:migrate:dev": "prisma migrate dev --config control-plane/prisma7.config.ts",
+    "prisma:control-plane:migrate:deploy": "prisma migrate deploy --config control-plane/prisma7.config.ts",
+    "prisma:tenant:generate": "prisma generate --config tenant/prisma7.config.ts",
+    "prisma:tenant:validate": "prisma validate --config tenant/prisma7.config.ts",
+    "prisma:tenant:format": "prisma format --config tenant/prisma7.config.ts",
+    "prisma:tenant:migrate:dev": "prisma migrate dev --config tenant/prisma7.config.ts",
+    "prisma:tenant:migrate:deploy": "prisma migrate deploy --config tenant/prisma7.config.ts",
+    "prisma:generate": "pnpm run prisma:control-plane:generate && pnpm run prisma:tenant:generate",
+    "prisma:validate": "pnpm run prisma:control-plane:validate && pnpm run prisma:tenant:validate",
+    "prisma:format": "pnpm run prisma:control-plane:format && pnpm run prisma:tenant:format",
+    "clean": "node -e \"import('node:fs/promises').then(async ({ rm }) => { await rm('control-plane/prisma/generated', { recursive: true, force: true }); await rm('tenant/prisma/generated', { recursive: true, force: true }); })\""
   },
   "dependencies": {
     "@prisma/adapter-pg": "7.10.1",

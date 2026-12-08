@@ -30,4 +30,6 @@ El dominio no depende de NestJS, Prisma, Express ni otros módulos. La infraestr
 
 ## Multi-tenancy
 
-El aislamiento por cliente no está implementado en esta fase. Antes de guardar datos de clientes, diseña cómo se resuelven tenant y usuario en cada petición, cómo se filtran las consultas y cómo se prueban los intentos de acceso cruzado. No confíes únicamente en que cada controlador recuerde agregar un filtro.
+La estructura de persistencia prevista separa Control Plane y Tenant Data Plane, con el mismo esquema Tenant en base compartida, base por tenant o clúster dedicado. El aislamiento y la resolución de tenants todavía no están implementados. Antes de guardar datos de clientes, define cómo se validan tenant y usuario en cada petición, cómo se aíslan las consultas, cómo se administran conexiones y cómo se prueban intentos de acceso cruzado. No confíes únicamente en que cada controlador recuerde agregar un filtro. Consulta [el diseño de persistencia](../database/multitenant-storage.md).
+
+Los módulos de dominio no deben importar Prisma Client. Los adaptadores de infraestructura pueden depender de `@erp/database` mediante contratos explícitos. Mantén los clientes generados dentro del paquete `database`; deja `packages/shared/database` para puertos neutrales al ORM si el dominio los necesita.

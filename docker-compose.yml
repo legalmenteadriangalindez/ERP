@@ -6,11 +6,12 @@ services:
     environment:
       POSTGRES_DB: ${POSTGRES_DB:-erp_dev}
       POSTGRES_USER: ${POSTGRES_USER:-erp_dev}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change_me_local_only}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env for local PostgreSQL}
     ports:
       - '${POSTGRES_PORT:-5432}:5432'
     volumes:
       - erp_postgres_data:/var/lib/postgresql/data
+      - ./infrastructure/docker/postgres/init:/docker-entrypoint-initdb.d:ro
     healthcheck:
       test: ['CMD-SHELL', 'pg_isready -U "$${POSTGRES_USER}" -d "$${POSTGRES_DB}"']
       interval: 5s
